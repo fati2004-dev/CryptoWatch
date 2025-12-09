@@ -1,19 +1,19 @@
-import React from 'react';
-import { View, StatusBar, StyleSheet } from 'react-native';
-// import nommé depuis CardList.js
-import { CardList } from './components/CardList';
-
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, View } from 'react-native';
+import BmiCalculator from './src/BmiCalculator';
 
 export default function App() {
   return (
-    < View style={styles.screen}>
-      <StatusBar />
-      <CardList />
-    </ View >
+    <View style={styles.container}>
+      <BmiCalculator />
+      <StatusBar style="auto" />
+    </View>
   );
 }
 
-
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#f6f7fb' }
+  container: {
+    flex: 1,
+    backgroundColor: '#e9ecef',
+  },
 });
