@@ -1,50 +1,65 @@
+import 'react-native-gesture-handler';
+import 'react-native-reanimated'; 
+
 import React from 'react';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, Button, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Ionicons } from '@expo/vector-icons';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
-import HomeScreen from './screens/HomeScreen';
-import DetailsScreen from './screens/DetailsScreen';
-import SettingsScreen from './screens/SettingsScreen';
-import AppBar from './screens/AppBar';
+const Drawer = createDrawerNavigator();
 
-const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
-
-function HomeStack() {
+// --- Écran Home ---
+function HomeScreen({ navigation }) {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="Accueil" component={HomeScreen} />
-      <Stack.Screen name="Details" component={DetailsScreen} options={{ title: 'Détails' }} />
-    </Stack.Navigator>
+    <View style={styles.container}>
+      <Text style={styles.title}>Home Screen</Text>
+      <Button
+        title="Go to Profile"
+        onPress={() => navigation.navigate('Profile')}
+      />
+    </View>
   );
 }
 
+// --- Écran Profile ---
+function ProfileScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Profile Screen</Text>
+      <Button
+        title="Go to Home"
+        onPress={() => navigation.navigate('Home')}
+      />
+    </View>
+  );
+}
+
+// --- App principale avec Drawer ---
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <NavigationContainer>
-        <SafeAreaView style={{ flex: 1 }}>
-          <AppBar />
-          <Tab.Navigator
-            screenOptions={({ route }) => ({
-              headerShown: false,
-              tabBarActiveTintColor: 'blue',
-              tabBarInactiveTintColor: 'gray',
-              tabBarStyle: { backgroundColor: '#f8f8f8' },
-              tabBarIcon: ({ color, size }) => {
-                const name = route.name === 'Maison' ? 'home' : 'settings';
-                return <Ionicons name={name} size={size} color={color} />;
-              },
-            })}
-          >
-            <Tab.Screen name="Maison" component={HomeStack} />
-            <Tab.Screen name="Paramètres" component={SettingsScreen} />
-          </Tab.Navigator>
-        </SafeAreaView>
-      </NavigationContainer>
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Drawer.Navigator
+        screenOptions={{
+          headerShown: true, // Affiche le header
+          drawerType: 'slide', // slide ou front
+        }}
+      >
+        <Drawer.Screen name="Home" component={HomeScreen} />
+        <Drawer.Screen name="Profile" component={ProfileScreen} />
+      </Drawer.Navigator>
+    </NavigationContainer>
   );
 }
+
+// --- Styles ---
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 24,
+    marginBottom: 20,
+  },
+});
